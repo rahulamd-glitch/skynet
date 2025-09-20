@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raktsetu - Smart Blood Donation Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Global Variables */
+    :root {
+      --primary: #ea2a33;
+      --secondary: #6b5b95;
+      --accent: #17bebb;
+      --base: #f7f8fc;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --dark: #1f2937;
+      --light: #f8fafc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Lexend", sans-serif;
+      background: var(--base);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* Enhanced Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .heartbeat {
+      color: var(--primary);
+      animation: heartbeat 1.5s infinite;
+      font-size: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: inherit;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn.primary:hover {
+      background: #c91f28;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(234, 42, 51, 0.3);
+    }
+
+    .btn.secondary {
+      border: 2px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .btn.glass {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* Enhanced Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 60px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="40" r="3" fill="white" opacity="0.1"/><circle cx="40" cy="70" r="1" fill="white" opacity="0.1"/></svg>');
+      animation: float 20s infinite linear;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(45deg, #fff, #fecaca);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      animation: fadeInUp 1.4s ease;
+    }
+
+    /* Dashboard Container */
+    .dashboard {
+      padding: 4rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Smart Search Section */
+    .search-section {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .search-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .search-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .search-header h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .search-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(234, 42, 51, 0.1);
+    }
+
+    .search-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .donor-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .donor-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      border-color: var(--primary);
+    }
+
+    .donor-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .blood-type {
+      background: var(--primary);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .verified-badge {
+      background: var(--success);
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Emergency Mode */
+    .emergency-section {
+      background: linear-gradient(135deg, var(--danger), #dc2626);
+      color: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .emergency-section::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: pulse 2s infinite;
+    }
+
+    .emergency-button {
+      background: white;
+      color: var(--danger);
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      animation: emergency-pulse 1.5s infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Feature Cards Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+    }
+
+    /* Health Dashboard */
+    .health-dashboard {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+
+    /* Rewards Section */
+    .rewards-section {
+      background: linear-gradient(135deg, var(--success), #16a34a);
+      color: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .badge-item {
+      background: rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .badge-item:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.05);
+    }
+
+    .badge-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Events Section */
+    .events-section {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .event-card {
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .event-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 25px rgba(234, 42, 51, 0.1);
+    }
+
+    .event-date {
+      background: var(--primary);
+      color: white;
+      padding: 0.5rem;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 1rem;
+      font-weight: bold;
+    }
+
+    /* AI Matching Interface */
+    .ai-matching {
+      background: linear-gradient(135deg, var(--secondary), var(--accent));
+      color: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .matching-animation {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 1.5rem;
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    /* Security Features */
+    .security-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .security-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      text-align: center;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .security-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    /* Language Selector */
+    .language-selector {
+      position: relative;
+    }
+
+    .language-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      padding: 0.5rem 0;
+      min-width: 150px;
+      display: none;
+      z-index: 1001;
+    }
+
+    .language-option {
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .language-option:hover {
+      background: var(--base);
+      color: var(--primary);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    @keyframes emergency-pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255,255,255,0.5);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px 10px rgba(255,255,255,0.2);
+      }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes float {
+      from { transform: translateX(0); }
+      to { transform: translateX(100px); }
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--success);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem;
+      }
+      
+      .nav-links {
+        display: none;
+      }
+      
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .search-form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <span class="material-symbols-outlined heartbeat">favorite</span>
+      <h2>Raktsetu</h2>
+    </div>
+    <nav class="nav-links">
+      <a href="#search">Find Donors</a>
+      <a href="#emergency">Emergency</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#events">Events</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="language-selector">
+        <button class="btn glass" id="languageBtn">
+          <i class="fas fa-globe"></i> EN
+        </button>
+        <div class="language-dropdown" id="languageDropdown">
+          <div class="language-option" data-lang="en">🇺🇸 English</div>
+          <div class="language-option" data-lang="hi">🇮🇳 हिंदी</div>
+          <div class="language-option" data-lang="es">🇪🇸 Español</div>
+          <div class="language-option" data-lang="fr">🇫🇷 Français</div>
+        </div>
+      </div>
+      <button class="btn primary" onclick="openModal('loginModal')">
+        <i class="fas fa-user"></i> Login
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>The Future of Blood Donation is Here</h1>
+      <p>AI-powered matching, real-time availability, emergency alerts, and a supportive donor community at your fingertips.</p>
+      <div class="hero-buttons">
+        <button class="btn primary" onclick="openModal('donorModal')">
+          <i class="fas fa-heart"></i> Join as Donor
+        </button>
+        <button class="btn glass" onclick="scrollToSection('search')">
+          <i class="fas fa-search"></i> Find Blood
+        </button>
+        <button class="btn glass" onclick="scrollToSection('emergency')">
+          <i class="fas fa-exclamation-triangle"></i> Emergency
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="dashboard">
+    <section class="search-section" id="search">
+      <div class="search-header">
+        <h2><i class="fas fa-search"></i> Smart Donor Search</h2>
+        <p>Find verified donors instantly using our AI-powered matching system</p>
+      </div>
+      
+      <form class="search-form" id="searchForm">
+        <div class="form-group">
+          <select class="form-control" id="bloodType">
+            <option value="">Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <input type="text" class="form-control" id="location" placeholder="Enter location or city">
+        </div>
+        <div class="form-group">
+          <select class="form-control" id="distance">
+            <option value="">Distance</option>
+            <option value="5">Within 5 km</option>
+            <option value="10">Within 10 km</option>
+            <option value="25">Within 25 km</option>
+            <option value="50">Within 50 km</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn primary" style="width: 100%;">
+            <i class="fas fa-search"></i> Search Donors
+          </button>
+        </div>
+      </form>
+
+      <div class="search-results" id="searchResults"></div>
+    </section>
+
+    <section class="emergency-section" id="emergency">
+      <h2><i class="fas fa-exclamation-triangle"></i> Emergency Blood Request</h2>
+      <p>Instantly broadcast your urgent blood requirement to nearby verified donors</p>
+      <button class="btn emergency-button" onclick="activateEmergency()">
+        <i class="fas fa-broadcast-tower"></i> Activate Emergency Mode
+      </button>
+    </section>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-robot"></i>
+        </div>
+        <h3>AI-Powered Matching</h3>
+        <p>Our advanced algorithm analyzes compatibility, location, and health data to find the perfect donor match instantly.</p>
+        <button class="btn primary" onclick="showAIMatching()">
+          <i class="fas fa-magic"></i> Try AI Match
+        </button>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Verified Donors</h3>
+        <p>All donors undergo thorough health validation and verification for safe, reliable blood donations.</p>
+        <button class="btn primary" onclick="showVerification()">
+          <i class="fas fa-check-circle"></i> Get Verified
+        </button>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <h3>Health Dashboard</h3>
+        <p>Monitor your donation history, health vitals, and eligibility status with our comprehensive tracking system.</p>
+        <button class="btn primary" onclick="showHealthDashboard()">
+          <i class="fas fa-chart-line"></i> View Dashboard
+        </button>
+      </div>
+    </div>
+
+    <section class="health-dashboard" id="dashboard">
+      <div class="dashboard-header">
+        <h2><i class="fas fa-chart-line"></i> Health Tracking Dashboard</h2>
+        <button class="btn primary" onclick="updateVitals()">
+          <i class="fas fa-sync-alt"></i> Update Vitals
+        </button>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="totalDonations">12</div>
+          <div class="stat-label">Total Donations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="livesSaved">36</div>
+          <div class="stat-label">Lives Saved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="nextDonation">45</div>
+          <div class="stat-label">Days Until Next Donation</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="healthScore">98%</div>
+          <div class="stat-label">Health Score</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+        <div style="background: var(--light); padding: 1.5rem; border-radius: 16px;">
+          <h4>Recent Donations</h4>
+          <div id="donationHistory"></div>
+        </div>
+        <div style="background: var(--light); padding: 1.5rem; border-radius: 16px;">
+          <h4>Health Vitals</h4>
+          <div id="healthVitals"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rewards-section" id="rewards">
+      <h2><i class="fas fa-trophy"></i> Rewards & Recognition</h2>
+      <p>Earn points, unlock badges, and get recognition for your life-saving contributions</p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin-top: 2rem;">
+        <div style="text-align: center;">
+          <div style="font-size: 3rem; font-weight: bold; margin-bottom: 1rem;">2,450</div>
+          <div>Reward Points</div>
+          <button class="btn" style="background: white; color: var(--success); margin-top: 1rem;">
+            <i class="fas fa-gift"></i> Redeem Points
+          </button>
+        </div>
+        <div class="badges-grid">
+          <div class="badge-item">
+            <div class="badge-icon">🏆</div>
+            <div>Hero</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">⭐</div>
+            <div>Star Donor</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">🔥</div>
+            <div>Streak Master</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">💎</div>
+            <div>Diamond Donor</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">🌟</div>
+            <div>Community Leader</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">🎯</div>
+            <div>Emergency Hero</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="events-section" id="events">
+      <h2><i class="fas fa-calendar-alt"></i> Blood Donation Events & Camps</h2>
+      <p>Join community-driven blood donation drives and awareness campaigns</p>
+      
+      <div class="events-grid" id="eventsGrid">
+        <div class="event-card">
+          <div class="event-date">Dec 25, 2025</div>
+          <h4>Christmas Blood Drive</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Community Center, Mumbai</p>
+          <p><i class="fas fa-clock"></i> 9:00 AM - 6:00 PM</p>
+          <button class="btn primary" onclick="registerEvent('christmas-drive')">
+            <i class="fas fa-hand-heart"></i> Register
+          </button>
+        </div>
+        
+        <div class="event-card">
+          <div class="event-date">Jan 15, 2026</div>
+          <h4>New Year Health Camp</h4>
+          <p><i class="fas fa-map-marker-alt"></i> City Hospital, Delhi</p>
+          <p><i class="fas fa-clock"></i> 10:00 AM - 4:00 PM</p>
+          <button class="btn primary" onclick="registerEvent('newyear-camp')">
+            <i class="fas fa-hand-heart"></i> Register
+          </button>
+        </div>
+
+        <div class="event-card">
+          <div class="event-date">Feb 10, 2026</div>
+          <h4>Valentine's Love Drive</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Mall Plaza, Bangalore</p>
+          <p><i class="fas fa-clock"></i> 11:00 AM - 7:00 PM</p>
+          <button class="btn primary" onclick="registerEvent('valentine-drive')">
+            <i class="fas fa-hand-heart"></i> Register
+          </button>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 2rem;">
+        <button class="btn secondary" onclick="createEvent()">
+          <i class="fas fa-plus"></i> Create Event
+        </button>
+      </div>
+    </section>
+
+    <section class="ai-matching" id="aiMatching" style="display: none;">
+      <h2><i class="fas fa-robot"></i> AI Smart Matching</h2>
+      <div class="matching-animation"></div>
+      <p>Analyzing 50,000+ donor profiles...</p>
+      <div id="matchingProgress"></div>
+    </section>
+
+    <div class="security-features">
+      <div class="security-card">
+        <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+          <i class="fas fa-lock"></i>
+        </div>
+        <h4>Data Privacy</h4>
+        <p>End-to-end encryption ensures your personal information remains secure</p>
+      </div>
+      
+      <div class="security-card">
+        <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+          <i class="fas fa-universal-access"></i>
+        </div>
+        <h4>Accessibility</h4>
+        <p>Platform designed for users with disabilities, including screen reader support</p>
+      </div>
+      
+      <div class="security-card">
+        <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+          <i class="fas fa-globe"></i>
+        </div>
+        <h4>Multi-Language</h4>
+        <p>Available in 10+ languages to serve diverse communities</p>
+      </div>
+
+      <div class="security-card">
+        <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h4>Identity Verification</h4>
+        <p>Multi-layer verification system ensures authentic donor profiles</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+      <h2><i class="fas fa-sign-in-alt"></i> Login to Raktsetu</h2>
+      <form id="loginForm">
+        <div style="margin-bottom: 1rem;">
+          <input type="email" class="form-control" placeholder="Email Address" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <input type="password" class="form-control" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn primary" style="width: 100%;">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+      </form>
+      <p style="text-align: center; margin-top: 1rem;">
+        Don't have an account? <a href="#" onclick="openModal('donorModal'); closeModal('loginModal');">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="modal" id="donorModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('donorModal')">×</button>
+      <h2><i class="fas fa-user-plus"></i> Join as Donor</h2>
+      <form id="donorForm">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+          <input type="text" class="form-control" placeholder="Full Name" required>
+          <input type="email" class="form-control" placeholder="Email" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+          <input type="tel" class="form-control" placeholder="Phone Number" required>
+          <select class="form-control" required>
+            <option value="">Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <input type="text" class="form-control" placeholder="City, State" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem;">
+            <input type="checkbox" required>
+            I agree to health verification and terms of service
+          </label>
+        </div>
+        <button type="submit" class="btn primary" style="width: 100%;">
+          <i class="fas fa-heart"></i> Register as Donor
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="emergencyModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('emergencyModal')">×</button>
+      <h2 style="color: var(--danger);"><i class="fas fa-exclamation-triangle"></i> Emergency Blood Request</h2>
+      <form id="emergencyForm">
+        <div style="margin-bottom: 1rem;">
+          <select class="form-control" required>
+            <option value="">Required Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <input type="number" class="form-control" placeholder="Units Required" min="1" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <input type="text" class="form-control" placeholder="Hospital Name" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <input type="text" class="form-control" placeholder="Hospital Address" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <input type="tel" class="form-control" placeholder="Emergency Contact" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <textarea class="form-control" rows="3" placeholder="Additional Details (Patient condition, urgency level)"></textarea>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; background: var(--danger); color: white;">
+          <i class="fas fa-broadcast-tower"></i> Send Emergency Alert
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Success!</span>
+  </div>
+
+  <script>
+    // Sample donor data
+    const donorsData = [
+      {
+        id: 1,
+        name: "John Doe",
+        bloodType: "O+",
+        location: "Mumbai, Maharashtra",
+        distance: "2.5 km",
+        verified: true,
+        lastDonation: "3 months ago",
+        availability: "Available"
+      },
+      {
+        id: 2,
+        name: "Sarah Johnson",
+        bloodType: "A-",
+        location: "Delhi, NCR",
+        distance: "5.1 km",
+        verified: true,
+        lastDonation: "6 months ago",
+        availability: "Available"
+      },
+      {
+        id: 3,
+        name: "Mike Chen",
+        bloodType: "B+",
+        location: "Bangalore, Karnataka",
+        distance: "1.8 km",
+        verified: true,
+        lastDonation: "4 months ago",
+        availability: "Available"
+      },
+      {
+        id: 4,
+        name: "Priya Sharma",
+        bloodType: "AB+",
+        location: "Chennai, Tamil Nadu",
+        distance: "3.2 km",
+        verified: true,
+        lastDonation: "5 months ago",
+        availability: "Available"
+      }
+    ];
+
+    // DOM Elements
+    const searchForm = document.getElementById('searchForm');
+    const searchResults = document.getElementById('searchResults');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // Language translations
+    const translations = {
+      en: {
+        title: "The Future of Blood Donation is Here",
+        subtitle: "AI-powered matching, real-time availability, emergency alerts, and a supportive donor community at your fingertips."
+      },
+      hi: {
+        title: "रक्तदान का भविष्य यहाँ है",
+        subtitle: "AI-संचालित मैचिंग, रीयल-टाइम उपलब्धता, आपातकालीन अलर्ट, और एक सहायक दाता समुदाय।"
+      },
+      es: {
+        title: "El Futuro de la Donación de Sangre está Aquí",
+        subtitle: "Coincidencias impulsadas por IA, disponibilidad en tiempo real, alertas de emergencia y una comunidad de donantes solidaria."
+      },
+      fr: {
+        title: "L'Avenir du Don de Sang est Là",
+        subtitle: "Correspondance alimentée par IA, disponibilité en temps réel, alertes d'urgence et une communauté de donneurs solidaire."
+      }
+    };
+
+    // Initialize the application
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeApp();
+      setupEventListeners();
+      loadDonationHistory();
+      loadHealthVitals();
+    });
+
+    function initializeApp() {
+      // Add smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Initialize search results with sample data
+      displaySearchResults(donorsData);
+
+      // Add loading animations
+      const cards = document.querySelectorAll('.feature-card, .donor-card, .security-card');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      cards.forEach(card => {
+        card.style.opacity = '0';
+        observer.observe(card);
+      });
+    }
+
+    function setupEventListeners() {
+      // Search form submission
+      searchForm.addEventListener('submit', handleSearch);
+
+      // Modal form submissions
+      document.getElementById('loginForm').addEventListener('submit', handleLogin);
+      document.getElementById('donorForm').addEventListener('submit', handleDonorRegistration);
+      document.getElementById('emergencyForm').addEventListener('submit', handleEmergencyRequest);
+
+      // Language selector
+      document.getElementById('languageBtn').addEventListener('click', toggleLanguageDropdown);
+      document.querySelectorAll('.language-option').forEach(option => {
+        option.addEventListener('click', changeLanguage);
+      });
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.language-selector')) {
+          document.getElementById('languageDropdown').style.display = 'none';
+        }
+      });
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(searchForm);
+      const searchParams = {
+        bloodType: formData.get('bloodType') || document.getElementById('bloodType').value,
+        location: formData.get('location') || document.getElementById('location').value,
+        distance: formData.get('distance') || document.getElementById('distance').value
+      };
+
+      // Show loading
+      searchResults.innerHTML = '<div style="text-align: center; padding: 2rem;"><div class="matching-animation" style="margin: 0 auto;"></div><p>Searching for donors...</p></div>';
+
+      // Simulate search delay
+      setTimeout(() => {
+        const filteredDonors = filterDonors(donorsData, searchParams);
+        displaySearchResults(filteredDonors);
+        
+        showToast(
+          `Found ${filteredDonors.length} donors matching your criteria`,
+          'success'
+        );
+      }, 1500);
+    }
+
+    function filterDonors(donors, params) {
+      return donors.filter(donor => {
+        const matchesBloodType = !params.bloodType || donor.bloodType === params.bloodType;
+        const matchesLocation = !params.location || 
+          donor.location.toLowerCase().includes(params.location.toLowerCase());
+        const matchesDistance = !params.distance || 
+          parseFloat(donor.distance) <= parseFloat(params.distance);
+        
+        return matchesBloodType && matchesLocation && matchesDistance;
+      });
+    }
+
+    function displaySearchResults(donors) {
+      if (donors.length === 0) {
+        searchResults.innerHTML = `
+          <div style="text-align: center; padding: 2rem; grid-column: 1 / -1;">
+            <i class="fas fa-search" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+            <p>No donors found matching your criteria. Try adjusting your search parameters.</p>
+            <button class="btn primary" onclick="activateEmergency()">
+              <i class="fas fa-exclamation-triangle"></i> Try Emergency Mode
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      searchResults.innerHTML = donors.map(donor => `
+        <div class="donor-card">
+          <div class="donor-info">
+            <div class="avatar">${donor.name.charAt(0)}</div>
+            <div>
+              <h4>${donor.name}</h4>
+              <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                <span class="blood-type">${donor.bloodType}</span>
+                ${donor.verified ? '<span class="verified-badge"><i class="fas fa-check"></i> Verified</span>' : ''}
+              </div>
+            </div>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <p><i class="fas fa-map-marker-alt"></i> ${donor.location}</p>
+            <p><i class="fas fa-route"></i> ${donor.distance} away</p>
+            <p><i class="fas fa-clock"></i> Last donation: ${donor.lastDonation}</p>
+            <p><i class="fas fa-circle" style="color: var(--success);"></i> ${donor.availability}</p>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+            <button class="btn primary" onclick="contactDonor(${donor.id})">
+              <i class="fas fa-phone"></i> Contact
+            </button>
+            <button class="btn secondary" onclick="viewProfile(${donor.id})">
+              <i class="fas fa-user"></i> Profile
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      // Simulate login process
+      showToast('Login successful! Welcome back.', 'success');
+      closeModal('loginModal');
+    }
+
+    function handleDonorRegistration(e) {
+      e.preventDefault();
+      // Simulate registration process
+      showToast('Registration successful! Please check your email for verification.', 'success');
+      closeModal('donorModal');
+    }
+
+    function handleEmergencyRequest(e) {
+      e.preventDefault();
+      // Simulate emergency alert
+      showToast('Emergency alert sent to 150 nearby donors!', 'success');
+      closeModal('emergencyModal');
+      
+      // Show emergency animation
+      setTimeout(() => {
+        showToast('3 donors have responded to your emergency request!', 'success');
+      }, 3000);
+    }
+
+    function activateEmergency() {
+      openModal('emergencyModal');
+    }
+
+    function showAIMatching() {
+      const aiSection = document.getElementById('aiMatching');
+      aiSection.style.display = 'block';
+      aiSection.scrollIntoView({ behavior: 'smooth' });
+
+      // Simulate AI matching process
+      let progress = 0;
+      const progressElement = document.createElement('div');
+      progressElement.innerHTML = '<div style="background: rgba(255,255,255,0.3); height: 8px; border-radius: 4px; overflow: hidden;"><div id="progressBar" style="height: 100%; background: white; width: 0%; transition: width 0.3s ease;"></div></div>';
+      document.getElementById('matchingProgress').appendChild(progressElement);
+
+      const interval = setInterval(() => {
+        progress += Math.random() * 30;
+        document.getElementById('progressBar').style.width = Math.min(progress, 100) + '%';
+        
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            aiSection.style.display = 'none';
+            showToast('AI found 15 perfect matches for you!', 'success');
+            scrollToSection('search');
+          }, 1000);
+        }
+      }, 200);
+    }
+
+    function showVerification() {
+      showToast('Verification process initiated. Upload your documents in the profile section.', 'info');
+    }
+
+    function showHealthDashboard() {
+      scrollToSection('dashboard');
+      updateVitals();
+    }
+
+    function updateVitals() {
+      // Animate stats update
+      const stats = ['totalDonations', 'livesSaved', 'nextDonation', 'healthScore'];
+      stats.forEach(stat => {
+        const element = document.getElementById(stat);
+        const currentValue = parseInt(element.textContent);
+        const newValue = currentValue + Math.floor(Math.random() * 5);
+        
+        animateNumber(element, currentValue, stat === 'healthScore' ? newValue + '%' : newValue);
+      });
+      
+      showToast('Health data updated successfully!', 'success');
+    }
+
+    function animateNumber(element, start, end) {
+      const isPercentage = typeof end === 'string' && end.includes('%');
+      const endValue = isPercentage ? parseInt(end) : end;
+      const duration = 1000;
+      const startTime = performance.now();
+      
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const current = Math.floor(start + (endValue - start) * progress);
+        
+        element.textContent = isPercentage ? current + '%' : current;
+        
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+      
+      requestAnimationFrame(update);
+    }
+
+    function loadDonationHistory() {
+      const history = [
+        { date: '2024-09-15', location: 'City Hospital', units: 1 },
+        { date: '2024-06-20', location: 'Blood Bank Center', units: 1 },
+        { date: '2024-03-10', location: 'Emergency Drive', units: 1 },
+        { date: '2023-12-05', location: 'Community Camp', units: 1 }
+      ];
+
+      const historyContainer = document.getElementById('donationHistory');
+      historyContainer.innerHTML = history.map(donation => `
+        <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+          <div>
+            <div style="font-weight: 500;">${donation.location}</div>
+            <div style="font-size: 0.8rem; color: #666;">${donation.date}</div>
+          </div>
+          <div style="color: var(--primary); font-weight: bold;">${donation.units} unit</div>
+        </div>
+      `).join('');
+    }
+
+    function loadHealthVitals() {
+      const vitals = [
+        { label: 'Blood Pressure', value: '120/80 mmHg', status: 'normal' },
+        { label: 'Hemoglobin', value: '14.5 g/dL', status: 'good' },
+        { label: 'Weight', value: '70 kg', status: 'stable' },
+        { label: 'Last Checkup', value: '2 weeks ago', status: 'recent' }
+      ];
+
+      const vitalsContainer = document.getElementById('healthVitals');
+      vitalsContainer.innerHTML = vitals.map(vital => `
+        <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+          <div style="font-weight: 500;">${vital.label}</div>
+          <div style="color: var(--success);">${vital.value}</div>
+        </div>
+      `).join('');
+    }
+
+    function contactDonor(donorId) {
+      const donor = donorsData.find(d => d.id === donorId);
+      showToast(`Contacting ${donor.name}... Phone: +91-XXXX-XXXX`, 'info');
+    }
+
+    function viewProfile(donorId) {
+      const donor = donorsData.find(d => d.id === donorId);
+      showToast(`Viewing ${donor.name}'s profile...`, 'info');
+    }
+
+    function registerEvent(eventId) {
+      showToast('Successfully registered for the event! Confirmation email sent.', 'success');
+    }
+
+    function createEvent() {
+      showToast('Event creation form will open soon!', 'info');
+    }
+
+    // Modal functions
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Language functions
+    function toggleLanguageDropdown() {
+      const dropdown = document.getElementById('languageDropdown');
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function changeLanguage(e) {
+      const lang = e.target.dataset.lang;
+      const langBtn = document.getElementById('languageBtn');
+      const flag = e.target.textContent.split(' ')[0];
+      
+      langBtn.innerHTML = `<i class="fas fa-globe"></i> ${flag}`;
+      document.getElementById('languageDropdown').style.display = 'none';
+      
+      // Update content based on selected language
+      if (translations[lang]) {
+        document.querySelector('.hero-content h1').textContent = translations[lang].title;
+        document.querySelector('.hero-content p').textContent = translations[lang].subtitle;
+      }
+      
+      showToast(`Language changed to ${e.target.textContent}`, 'success');
+    }
+
+    // Utility functions
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      toast.className = `toast ${type}`;
+      toastMessage.textContent = message;
+      
+      // Update icon based on type
+      const icon = toast.querySelector('i');
+      switch(type) {
+        case 'success':
+          icon.className = 'fas fa-check-circle';
+          break;
+        case 'error':
+          icon.className = 'fas fa-exclamation-circle';
+          break;
+        case 'info':
+          icon.className = 'fas fa-info-circle';
+          break;
+        default:
+          icon.className = 'fas fa-check-circle';
+      }
+      
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4000);
+    }
+
+    // Close modals when clicking outside
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = 'none';
+          document.body.style.overflow = 'auto';
+        }
+      });
+    }
+
+    // Add navbar scroll effect
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      
+      if (scrollTop > lastScrollTop) {
+        // Scrolling down
+        navbar.style.transform = 'translateY(-100%)';
+      } else {
+        // Scrolling up
+        navbar.style.transform = 'translateY(0)';
+      }
+      
+      // Add background blur when scrolled
+      if (scrollTop > 100) {
+        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+        navbar.style.backdropFilter = 'blur(20px)';
+      } else {
+        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+        navbar.style.backdropFilter = 'blur(10px)';
+      }
+      
+      lastScrollTop = scrollTop;
+    });
+
+    // Add typing effect to hero title
+    function typeWriter(element, text, speed = 100) {
+      let i = 0;
+      element.textContent = '';
+      
+      function type() {
+        if (i < text.length) {
+          element.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+      
+      type();
+    }
+
+    // Initialize typing effect on load
+    setTimeout(() => {
+      const heroTitle = document.querySelector('.hero-content h1');
+      const originalText = heroTitle.textContent;
+      typeWriter(heroTitle, originalText, 50);
+    }, 1000);
+  </script>
+</body>
+</html>
